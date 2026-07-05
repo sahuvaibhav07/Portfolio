@@ -16,6 +16,17 @@ const Hero = () => {
       easing: 'ease-out'
     });
     // Video does NOT autoplay anymore
+
+    // When video ends, reset play state
+    const video = videoRef.current;
+    if (video) {
+      const handleEnded = () => {
+        setIsPlaying(false);
+        video.currentTime = 0;
+      };
+      video.addEventListener('ended', handleEnded);
+      return () => video.removeEventListener('ended', handleEnded);
+    }
   }, []);
 
   const toggleVideo = (e) => {
@@ -36,7 +47,6 @@ const Hero = () => {
       {/* Background Video */}
       <video
         ref={videoRef}
-        loop
         muted={isMuted}
         playsInline
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
