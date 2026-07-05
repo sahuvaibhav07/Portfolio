@@ -110,14 +110,14 @@ const Contact = () => {
   };
 
   return (
-    <section ref={ref} id="contact" className="bg-[#0a0a0a] w-full min-h-screen relative overflow-hidden flex items-end pt-32 pb-0 md:pb-0 border-t border-gray-900">
+    <section ref={ref} id="contact" className="bg-[#0a0a0a] w-full min-h-screen relative overflow-hidden flex items-end pt-24 sm:pt-32 pb-0 md:pb-0 border-t border-gray-900">
       {/* Huge Background Text */}
       <motion.div 
         style={{ y }}
         className="absolute top-0 left-0 w-full h-full flex flex-col justify-start items-center overflow-hidden pointer-events-none z-0 pt-16 md:pt-12"
       >
         <h1 
-          className="text-[25vw] leading-[0.75] font-black text-white uppercase tracking-tighter select-none scale-y-[1.6] origin-top"
+          className="text-[20vw] sm:text-[25vw] leading-[0.75] font-black text-white uppercase tracking-tighter select-none scale-y-[1.6] origin-top"
           style={{ fontFamily: "'Impact', 'Arial Black', sans-serif" }}
         >
           Contact
@@ -128,7 +128,7 @@ const Contact = () => {
       <div className="relative z-10 w-full flex justify-end items-end">
         <div 
           data-aos="fade-up"
-          className="bg-[#ff2a2a] w-full md:w-[85%] lg:w-[75%] p-8 md:p-16 text-white flex flex-col justify-between relative"
+          className="bg-[#ff2a2a] w-full md:w-[85%] lg:w-[75%] p-5 sm:p-8 md:p-16 text-white flex flex-col justify-between relative"
         >
           {/* Success/Error Toast */}
           <AnimatePresence>
@@ -169,14 +169,14 @@ const Contact = () => {
             )}
           </AnimatePresence>
 
-          <div className="text-xs font-bold tracking-[0.2em] mb-12 md:mb-20 uppercase opacity-90">
+          <div className="text-xs font-bold tracking-[0.2em] mb-8 sm:mb-12 md:mb-20 uppercase opacity-90">
             Reach Us
           </div>
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-12 md:gap-16 w-full">
-            <div className="flex flex-col md:flex-row gap-12 md:gap-20 w-full">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-8 sm:gap-12 md:gap-16 w-full">
+            <div className="flex flex-col md:flex-row gap-8 sm:gap-12 md:gap-20 w-full">
               {/* Left Column */}
-              <div className="flex-1 flex flex-col gap-10">
+              <div className="flex-1 flex flex-col gap-6 sm:gap-10">
                 <div className="relative">
                   <input 
                     type="text" 
@@ -184,7 +184,7 @@ const Contact = () => {
                     value={formData.firstName}
                     onChange={handleChange}
                     placeholder="First Name" 
-                    className={`w-full bg-transparent border-b ${errors.firstName ? 'border-black' : 'border-white/40'} pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none`}
+                    className={`w-full bg-transparent border-b ${errors.firstName ? 'border-black' : 'border-white/40'} pb-3 text-base sm:text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none`}
                   />
                   {errors.firstName && (
                     <p className="text-black text-xs font-bold mt-1 flex items-center gap-1">
@@ -200,7 +200,7 @@ const Contact = () => {
                     value={formData.lastName}
                     onChange={handleChange}
                     placeholder="Last Name" 
-                    className={`w-full bg-transparent border-b ${errors.lastName ? 'border-black' : 'border-white/40'} pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none`}
+                    className={`w-full bg-transparent border-b ${errors.lastName ? 'border-black' : 'border-white/40'} pb-3 text-base sm:text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none`}
                   />
                   {errors.lastName && (
                     <p className="text-black text-xs font-bold mt-1 flex items-center gap-1">
@@ -216,7 +216,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="Email" 
-                    className={`w-full bg-transparent border-b ${errors.email ? 'border-black' : 'border-white/40'} pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none`}
+                    className={`w-full bg-transparent border-b ${errors.email ? 'border-black' : 'border-white/40'} pb-3 text-base sm:text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none`}
                   />
                   {errors.email && (
                     <p className="text-black text-xs font-bold mt-1 flex items-center gap-1">
@@ -235,7 +235,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Type your message here" 
-                    className={`w-full h-full min-h-[120px] bg-transparent border-b ${errors.message ? 'border-black' : 'border-white/40'} pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium resize-none rounded-none`}
+                    className={`w-full h-full min-h-[100px] sm:min-h-[120px] bg-transparent border-b ${errors.message ? 'border-black' : 'border-white/40'} pb-3 text-base sm:text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium resize-none rounded-none`}
                   ></textarea>
                   {errors.message && (
                     <p className="text-black text-xs font-bold mt-1 flex items-center gap-1">
@@ -248,7 +248,7 @@ const Contact = () => {
             </div>
 
             {/* Bottom Section */}
-            <div className="flex flex-col md:flex-row gap-12 mt-4">
+            <div className="flex flex-col md:flex-row gap-8 sm:gap-12 mt-4">
               {/* Left text */}
               <div className="flex-1 flex flex-col gap-2">
                 <div className="flex items-start gap-4 text-sm font-medium text-white/90">
@@ -286,7 +286,7 @@ const Contact = () => {
                   <button 
                     type="submit"
                     disabled={isSubmitting}
-                    className={`px-8 py-3 rounded-full border border-white/40 text-white font-bold flex items-center justify-center gap-3 transition-all duration-300 group whitespace-nowrap self-start sm:self-auto ${
+                    className={`px-6 sm:px-8 py-2.5 sm:py-3 rounded-full border border-white/40 text-white font-bold flex items-center justify-center gap-3 transition-all duration-300 group whitespace-nowrap self-start sm:self-auto ${
                       isSubmitting 
                         ? 'opacity-60 cursor-not-allowed' 
                         : 'hover:bg-white hover:text-[#ff2a2a]'
